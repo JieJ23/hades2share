@@ -2,6 +2,7 @@ import { vowOrder, vowArray, idvow, vowid, defineVow } from "./logics/Vows";
 import { idarcana, defineArcana } from "./logics/Arcs";
 import { useState, useEffect } from "react";
 import { numObs } from "./logics/Obfuscate";
+import { examples } from "./logics/Examples";
 
 const numObsR = Object.fromEntries(Object.entries(numObs).map(([key, value]) => [value, key]));
 
@@ -101,23 +102,28 @@ export default function App() {
     const varArray = vow.map((ite) => vowOrder[+numObsR[ite.slice(0, 1)] - 1]);
     return varArray;
   };
-
   return (
     <>
       <main className="text-gray-300 font-[OpenSan] text-[12px] md:text-[13px] select-none">
         {/* Background Color */}
         <div className="fixed h-full w-full bg-[#131111] -z-10" />
         {/* Shareable Header */}
-        <div className="max-w-250 mx-auto p-2">
+        <div className="max-w-250 mx-auto px-2 py-1 pt-2">
           <div className="flex flex-wrap gap-1">
-            <button className="bg-white cursor-pointer text-black rounded px-2 py-1" onClick={generateShareableURL}>
+            <button
+              className="bg-[#1d1d2a] border border-gray-400 rounded px-2 py-1 hover:scale-95 transition-all duration-150 font-[Mont] text-[11px] text-center cursor-pointer"
+              onClick={generateShareableURL}
+            >
               Generate URL
             </button>
-            <button className="bg-white cursor-pointer text-black rounded px-2 py-1" onClick={copyURLToClipboard}>
+            <button
+              className="bg-[#1d1d2a] border border-gray-400 rounded px-2 py-1 hover:scale-95 transition-all duration-150 font-[Mont] text-[11px] text-center cursor-pointer"
+              onClick={copyURLToClipboard}
+            >
               {isCopied ? "Copied!" : "Copy URL"}
             </button>
             <button
-              className="bg-white cursor-pointer text-black rounded px-2 py-1"
+              className="bg-[#1d1d2a] border border-gray-400 rounded px-2 py-1 hover:scale-95 transition-all duration-150 font-[Mont] text-[11px] text-center cursor-pointer"
               onClick={() => {
                 setArc("");
                 setVow([]);
@@ -131,6 +137,26 @@ export default function App() {
           </div>
         </div>
         {/* Body Content */}
+        {/* Recommendation */}
+        <div className="max-w-250 mx-auto px-2 my-0.5">
+          <div className="flex flex-wrap gap-2">
+            {examples.map((obj, index) => (
+              <button
+                className={`min-w-25 rounded p-2 hover:scale-95 transition-all duration-150 ${arc === obj.payload || vow.join("") === obj.payload ? `bg-[#00ffaa] text-black` : `bg-[#1d1d2a] border border-gray-400`} font-[Mont] text-[11px] text-center cursor-pointer`}
+                key={index}
+                onClick={() => {
+                  if (obj.type === "Arcana") {
+                    setArc(obj.payload);
+                  } else {
+                    setVow(obj.payload.match(/[a-zA-Z]\d+/g) || []);
+                  }
+                }}
+              >
+                {obj.title} {obj.type}
+              </button>
+            ))}
+          </div>
+        </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-4 max-w-250 mx-auto lg:items-start">
           {/* Arcana Deck */}
           <div>
@@ -178,7 +204,7 @@ export default function App() {
                   onClick={() => addVow(i + 1)}
                 >
                   <div className={`bg-[#1d1d2a] flex flex-col h-full text-center items-center justify-center relative`}>
-                    <div className="absolute top-1`left-1">
+                    <div className="absolute top-1 left-1">
                       {vowArray(vowOrder[i])
                         .slice(1)
                         .map((item, idx) => (
