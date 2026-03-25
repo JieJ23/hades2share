@@ -143,8 +143,8 @@ export default function App() {
                   <img
                     src={
                       arc.includes(numObs[i.toString() as keyof typeof numObs])
-                        ? `./public/Arcana/${i + 1}.png`
-                        : `./public/Arcana/card.png`
+                        ? `/public/Arcana/${i + 1}.png`
+                        : `/public/Arcana/card.png`
                     }
                     alt="Arcana Cards"
                     className="max-h-30 max-w-25 mx-auto w-full cursor-pointer hover:scale-95 active:scale-105 transition-transform duration-150 "
@@ -178,7 +178,7 @@ export default function App() {
                   onClick={() => addVow(i + 1)}
                 >
                   <div className={`bg-[#1d1d2a] flex flex-col h-full text-center items-center justify-center relative`}>
-                    <div className="absolute top-1 left-1">
+                    <div className="absolute top-1`left-1">
                       {vowArray(vowOrder[i])
                         .slice(1)
                         .map((item, idx) => (
@@ -188,7 +188,7 @@ export default function App() {
                         ))}
                     </div>
                     <img
-                      src={`./public/Vows/${vowOrder[i]}.png`}
+                      src={`/public/Vows/${vowOrder[i]}.png`}
                       alt="Vows"
                       draggable="false"
                       className={`size-10 group-hover:scale-80 group-active:scale-110 transition-all duration-200 ${findIndexCurrent ? `drop-shadow-[0_0_15px_#D100D1]` : `opacity-50`}`}
