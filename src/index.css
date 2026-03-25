@@ -1,0 +1,12 @@
+@import "tailwindcss";
+@plugin "daisyui";
+
+@font-face {
+    font-family: OpenSan;
+    src: url("./fonts//OpenSan.ttf") format(truetype);
+}
+
+@font-face {
+    font-family: Mont;
+    src: url("./fonts//Mont.ttf") format(truetype);
+}
